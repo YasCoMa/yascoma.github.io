@@ -2,45 +2,36 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["main"] # Change to 'master' if that is your default branch
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "24"
-          cache: "npm" # Change to 'yarn' or 'pnpm' if needed
+          node-version: 24
+          cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci # Use 'yarn --frozen-lockfile' or 'pnpm install' if applicable
+        run: npm ci
 
-      - name: Build static site
-        run: npx nuxt build --preset github_pages
+      - name: Build Nuxt app & server API
+        run: npm run build
+        env:
+          # Add build-time environment variables or runtimeConfig defaults if needed
+          NITRO_PRESET: node-server
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
         with:
-          path: ./.output/public
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          name: nuxt-output
+          path: .output/
+          retention-days: 1

@@ -21,8 +21,7 @@ const education = [
   },
 ]
 
-//let { data: certifications } = await $fetch('/api/get-certifications');
-let { data: certifications } = await $fetch('https://yascoma.github.io/data_release/linkedin_certifications.json');
+let { data: certifications } = await $fetch('/api/get-certifications');
 certifications = certifications.filter( e => e.credentialId );
 
 const accentStyles = {

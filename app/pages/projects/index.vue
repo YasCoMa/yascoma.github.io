@@ -1,7 +1,5 @@
 <script setup lang="ts">
-//let { data } = await $fetch('/api/get-projects');
-
-let { data } = await $fetch('https://yascoma.github.io/data_release/filtered_repo_data.json');
+let { data } = await $fetch('/api/get-projects');
 data.forEach( e => e.name = e.name.replaceAll('_','-') );
 data = data.filter( e => e.topics.length > 0 );
 
