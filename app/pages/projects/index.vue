@@ -19,9 +19,9 @@ volunteer_list = volunteer_list.concat( [
 let categories = [
   { "short_title": "Works with scientific articles", "title": "Projects used as methods and deliveries of a scientific publication with a deeper analysis", "description": "", "elements": data.filter( e => e.topics.includes('with-paper') ) },
   { "short_title": "Open-science and volunteering", "title": "Projects used in open-science events and contributions to external repositories", "description": "", "elements": volunteer_list },
-  { "short_title": "Pipelines & workflows", "title": "Reproducible workflows and documented pipelines", "description": "", "elements": data.filter( e => e.topics.filter( t => (t.indexOf('workflow') > 0) || (t.indexOf('pipeline') > 0) ).length > 0 ) },
+  { "short_title": "Pipelines & workflows", "title": "Reproducible workflows and documented pipelines", "description": "", "elements": data.filter( e => e.topics.filter( t => (t.indexOf('workflow') >= 0) || (t.indexOf('pipeline') >= 0) ).length > 0 ) },
   { "short_title": "Knowledge Graph", "title": "Knowledge graph matching, integration & analysis and ontology design", "description": "", "elements": data.filter( e => e.topics.filter( t => (t.indexOf('knowledge') >= 0) || (t.indexOf('ontology') >= 0) ).length > 0 ) },
-  { "short_title": "Web applications", "title": "Dashboards, data summarizing & visualization, management systems", "description": "", "elements": data.filter( e => e.topics.filter( t => (t.indexOf('visualization') >= 0) || (t.indexOf('dashboard') >= 0) || (t.indexOf('webapp') > 0) ).length > 0 ) },
+  { "short_title": "Web applications", "title": "Dashboards, data summarizing & visualization, management systems", "description": "", "elements": data.filter( e => e.topics.filter( t => (t.indexOf('visualization') >= 0) || (t.indexOf('dashboard') >= 0) || (t.indexOf('webapp') >= 0) ).length > 0 ) },
   { "short_title": "LLM, agentic-AI applications ", "title": "LLM models evaluation, prompt engineering for sql/sparql, MCP tools development, agentic-ai web applications", "description": "", "elements": data.filter( e => e.topics.filter( t => (t.indexOf('mcp') >= 0) || (t.indexOf('llm') >= 0) || (t.indexOf('agent') >= 0) ).length > 0 ) },
 ];
 
@@ -75,7 +75,7 @@ const openLink = (url) => {
         {{ ct.description }}
         
         <TagFilterCards :items="ct.elements" />
-      </div>data.filter( e => e.topics.length > 0 )
+      </div>
     </details>
     
     <!--
