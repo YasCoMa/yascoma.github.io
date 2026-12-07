@@ -21,8 +21,9 @@ const education = [
   },
 ]
 
-let { data: certifications } = await $fetch('/api/get-certifications');
-certifications = certifications.filter( e => e.credentialId );
+//let { data: certifications } = await $fetch('/api/get-certifications');
+import d from "~/assets/linkedin_certifications.json";
+let certifications = d.filter( e => e.credentialId );
 
 const accentStyles = {
   cyan: {

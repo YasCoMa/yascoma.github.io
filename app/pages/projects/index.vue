@@ -1,7 +1,10 @@
 <script setup lang="ts">
-let { data } = await $fetch('/api/get-projects');
+import d from "~/assets/filtered_repo_data.json";
+//let { data } = await $fetch('/api/get-projects');
+let data = d.filter( e => e.topics.length > 0 );
 data.forEach( e => e.name = e.name.replaceAll('_','-') );
-data = data.filter( e => e.topics.length > 0 );
+
+console.log(d);
 
 useHead({  title: 'Projects' });
 
